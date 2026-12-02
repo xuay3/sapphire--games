@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-01T09:25:25+08:00",
+  "updatedAt": "2026-12-02T09:37:00+08:00",
   "provenance": "官方公告原文 + 公开公告汇总；每条附来源链接，未核实的字段为 null",
   "note": "时间为 null 的字段表示官方尚未公布，组件里显示「待公布」；明日方舟的寻访时间来自 PRTS（第三方），待官方核实",
   "games": [
@@ -214,32 +214,13 @@
         "end": "2026-12-02T03:59:00+08:00",
         "endNote": "PRTS 自动同步（当前活动结束时间）"
       },
-      "pools": [
-        {
-          "name": "卫戍寻访01",
-          "type": "other",
-          "start": "2026-11-08T16:00:00+08:00",
-          "end": "2026-12-02T03:59:00+08:00",
-          "featured": [
-            "Mon3tr",
-            "烛煌",
-            "真言",
-            "逻各斯",
-            "乌尔比安",
-            "引星棘刺",
-            "锏",
-            "玛恩纳",
-            "忍冬",
-            "白铁"
-          ]
-        }
-      ],
+      "pools": [],
       "source": "https://prts.wiki/w/%E5%8D%A1%E6%B1%A0%E4%B8%80%E8%A7%88/%E9%99%90%E6%97%B6%E5%AF%BB%E8%AE%BF",
       "sourceAlt": "https://prts.wiki/w/卡池一览/限时寻访",
       "updateRef": "B站 UP 罗德岛蜜饼工坊 / 逻辑元（版本排期参考）",
       "confidence": "auto",
       "note": "由 tools/fetch_arknights.py 从 PRTS 自动同步",
-      "updatedAt": "2026-12-01"
+      "updatedAt": "2026-12-02"
     },
     {
       "id": "endfield",
@@ -280,7 +261,7 @@
       "updateRef": "B站 UP 罗德岛蜜饼工坊 / 逻辑元（版本排期参考）",
       "confidence": "auto",
       "note": "寻访与剩余时间由 tools/fetch_endfield.py 从森空岛 WIKI 自动同步",
-      "updatedAt": "2026-12-01"
+      "updatedAt": "2026-12-02"
     },
     {
       "id": "nikki",
