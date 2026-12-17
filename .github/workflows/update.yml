@@ -2,8 +2,8 @@ name: 自动更新数据
 
 on:
   schedule:
-    # 每天北京时间 10:00 抓一次（UTC 02:00）
-        - cron: "0 */6 * * *"
+    # 每 6 小时一次：UTC 00/06/12/18 → 北京时间 08/14/20/02
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,6 +21,14 @@ jobs:
 
       - name: 抓取明日方舟（PRTS）
         run: python tools/fetch_arknights.py games.json
+
+      - name: 抓取原神 / 星穹铁道 / 绝区零 / 鸣潮（BannerHistory）
+        continue-on-error: true
+        run: python tools/fetch_bannerhistory.py games.json
+
+      - name: 抓取无限暖暖（官网公告）
+        continue-on-error: true
+        run: python tools/fetch_nikki.py games.json
 
       - name: 安装 Playwright（终末地 WIKI 需要渲染）
         run: |
@@ -41,6 +49,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "数据没有变化，跳过提交"
           else
-            git commit -m "auto: 更新鹰角游戏数据 $(date -u +%Y-%m-%d)"
+            git commit -m "auto: 更新游戏版本数据 $(date -u +%Y-%m-%d)"
             git push
           fi
