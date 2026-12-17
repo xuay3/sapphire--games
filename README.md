@@ -71,15 +71,18 @@ https://<你的用户名>.github.io/sapphire-games/games.json
 
 ## 四、更新节奏
 
-每期版本更新后改 `games.json`：
+`games.json` 由 GitHub Actions 每 6 小时自动抓取并提交，正常不需要手动改：
 
-1. 改 `updatedAt`
-2. 把 `version.end` 改成新版本的结束时间
-3. 结束的卡池删掉或留着（组件会自动隐藏已结束的）
-4. 新卡池追加到 `pools`
-5. push
+| 游戏 | 抓取脚本 | 数据来源 |
+| --- | --- | --- |
+| 原神 / 星穹铁道 / 绝区零 / 鸣潮 | `tools/fetch_bannerhistory.py` | [BannerHistory](https://bannerhistory.app/zh) 的公开公告汇总 |
+| 无限暖暖 | `tools/fetch_nikki.py` | 官网新闻列表 + 版本更新预告 / 共鸣公告 |
+| 明日方舟 | `tools/fetch_arknights.py` | PRTS（活动语义查询 + 限时寻访） |
+| 明日方舟：终末地 | `tools/fetch_endfield.py` | 森空岛 WIKI（无头浏览器渲染） |
 
-推上去后 GitHub Actions 会自动跑一次 `tools/validate.py`，有问题会在 Actions 页面标红；每天也会定时跑一次，数据过期（比如版本已结束但没更新）会再次变红提醒。
+工作流在每次抓取后运行 `tools/validate.py`，并只在 `games.json` 有变化时提交。也可以在 Actions 页面手动点 **Run workflow**（`workflow_dispatch`）立即跑一次。
+
+想临时手动改数据时，流程仍然是：改 `updatedAt` → 改 `version.end` / `pools` → 跑 `validate.py` → push。结束后组件会自动隐藏已结束的卡池。
 
 ## 五、这套数据现在的内容
 
