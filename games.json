@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-17T20:37:28+08:00",
+  "updatedAt": "2026-12-17T23:48:45+08:00",
   "provenance": "官方公告原文 + 公开公告汇总；每条附来源链接，未核实的字段为 null",
   "note": "时间为 null 的字段表示官方尚未公布，组件里显示「待公布」；明日方舟的寻访时间来自 PRTS（第三方），待官方核实",
   "games": [
@@ -8,50 +8,38 @@
       "id": "genshin",
       "name": "原神",
       "version": {
-        "name": "7.2",
-        "start": "2026-11-04T11:00:00+08:00",
-        "end": "2026-12-16T11:00:00+08:00",
-        "endNote": "7.3 版本开启时间"
+        "name": "7.3",
+        "start": "2026-12-16T11:00:00+08:00",
+        "end": "2027-01-26T15:00:00+08:00",
+        "endNote": "版本末批卡池结束（BannerHistory 自动同步）"
       },
       "pools": [
         {
-          "name": "角色活动祈愿 · 7.2 第1期",
+          "name": "角色活动祈愿 · 7.3 第1期",
           "type": "character",
-          "start": "2026-11-04T11:00:00+08:00",
-          "end": "2026-11-24T18:00:00+08:00",
+          "start": "2026-12-16T11:00:00+08:00",
+          "end": "2027-01-05T18:00:00+08:00",
           "featured": [
-            "米提亚",
-            "芙宁娜"
+            "安娜丝塔夏",
+            "达妮卡"
           ]
         },
         {
-          "name": "活动祈愿 · 7.2 第2期",
+          "name": "角色活动祈愿 · 7.3 第2期",
           "type": "character",
-          "start": "2026-11-24T18:00:00+08:00",
-          "end": "2026-12-15T15:00:00+08:00",
+          "start": "2027-01-05T18:00:00+08:00",
+          "end": "2027-01-26T15:00:00+08:00",
           "featured": [
-            "兹白",
-            "莉奈娅"
-          ]
-        },
-        {
-          "name": "集录祈愿「炎天铸名」",
-          "type": "standard",
-          "start": "2026-11-24T18:00:00+08:00",
-          "end": "2026-12-15T15:00:00+08:00",
-          "featured": [
-            "瓦雷莎",
-            "恰斯卡",
-            "希诺宁",
-            "玛拉妮",
-            "基尼奇"
+            "尼可",
+            "法尔伽"
           ]
         }
       ],
-      "source": "https://genshin.hoyoverse.com/zh-cn/news/detail/167139",
+      "source": "https://bannerhistory.app/zh/genshin-pickup-history",
       "sourceAlt": "https://genshin.hoyoverse.com/zh-cn/news/detail/167370",
-      "confidence": "mixed",
-      "updatedAt": "2026-11-20"
+      "confidence": "auto",
+      "updatedAt": "2026-12-17",
+      "note": "版本与卡池由 tools/fetch_bannerhistory.py 从 BannerHistory 自动同步（第三方汇总）"
     },
     {
       "id": "hsr",
@@ -60,7 +48,7 @@
         "name": "4.7",
         "start": "2026-11-11T11:00:00+08:00",
         "end": "2026-12-22T15:00:00+08:00",
-        "endNote": "主要跃迁结束；4.8 更新时间以官方公告为准"
+        "endNote": "版本末批卡池结束（BannerHistory 自动同步）"
       },
       "pools": [
         {
@@ -96,43 +84,44 @@
         }
       ],
       "source": "https://bannerhistory.app/zh/hsr-pickup-history",
-      "confidence": "mixed",
-      "updatedAt": "2026-11-20"
+      "confidence": "auto",
+      "updatedAt": "2026-12-17",
+      "note": "版本与卡池由 tools/fetch_bannerhistory.py 从 BannerHistory 自动同步（第三方汇总）"
     },
     {
       "id": "zzz",
       "name": "绝区零",
       "version": {
-        "name": "3.3",
-        "start": "2026-10-21T11:00:00+08:00",
-        "end": "2026-12-01T14:59:00+08:00",
-        "endNote": "下半频段结束时间"
+        "name": "3.4",
+        "start": "2026-12-02T11:00:00+08:00",
+        "end": "2027-01-12T14:59:00+08:00",
+        "endNote": "版本末批卡池结束（BannerHistory 自动同步）"
       },
       "pools": [
         {
-          "name": "限时频段 · 下半",
+          "name": "限时频段 · 上半",
           "type": "character",
-          "start": "2026-11-11T12:00:00+08:00",
-          "end": "2026-12-01T14:59:00+08:00",
+          "start": "2026-12-02T11:00:00+08:00",
+          "end": "2027-01-12T14:59:00+08:00",
           "featured": [
-            "赛维里安",
-            "诺姆"
+            "挽昼",
+            "知更鸟"
           ]
         },
         {
-          "name": "限时频段 · 上半",
+          "name": "限时频段 · 下半",
           "type": "character",
-          "start": "2026-10-21T11:00:00+08:00",
-          "end": "2026-11-11T11:59:00+08:00",
+          "start": "2027-01-01T12:00:00+08:00",
+          "end": "2027-01-12T14:59:00+08:00",
           "featured": [
-            "菲欧妮",
-            "维琳娜"
+            "爱丽丝"
           ]
         }
       ],
       "source": "https://bannerhistory.app/zh/zzz-pickup-history",
-      "confidence": "mixed",
-      "updatedAt": "2026-11-20"
+      "confidence": "auto",
+      "updatedAt": "2026-12-17",
+      "note": "版本与卡池由 tools/fetch_bannerhistory.py 从 BannerHistory 自动同步（第三方汇总）"
     },
     {
       "id": "wuwa",
@@ -140,70 +129,38 @@
       "version": {
         "name": "3.8「旧梦凋零的百合」",
         "start": "2026-11-12T11:00:00+08:00",
-        "end": "2026-12-22T03:59:00+08:00",
-        "endNote": "官网写「更新后 ~ 12月22日维护前」，4.0 于 12/22 开启"
+        "end": "2026-12-21T11:59:00+08:00",
+        "endNote": "版本末批卡池结束（BannerHistory 自动同步）"
       },
       "pools": [
         {
-          "name": "「盛放于昨日梦土的花朵」",
+          "name": "角色活动唤取 · 上半",
           "type": "character",
           "start": "2026-11-12T11:00:00+08:00",
           "end": "2026-12-03T09:59:00+08:00",
           "featured": [
-            "莉莉"
-          ]
-        },
-        {
-          "name": "「符文烁醒之刻」",
-          "type": "character",
-          "start": "2026-11-12T11:00:00+08:00",
-          "end": "2026-12-03T09:59:00+08:00",
-          "featured": [
-            "西格莉卡"
-          ]
-        },
-        {
-          "name": "「倦客不知身近远」",
-          "type": "character",
-          "start": "2026-11-12T11:00:00+08:00",
-          "end": "2026-12-03T09:59:00+08:00",
-          "featured": [
+            "莉莉",
+            "西格莉卡",
             "仇远"
           ]
         },
         {
-          "name": "「牵翎祈万声」",
+          "name": "角色活动唤取 · 下半",
           "type": "character",
           "start": "2026-12-03T10:00:00+08:00",
           "end": "2026-12-21T11:59:00+08:00",
           "featured": [
-            "秧秧·玄翎"
-          ]
-        },
-        {
-          "name": "「斟雨祝荷风」",
-          "type": "character",
-          "start": "2026-12-03T10:00:00+08:00",
-          "end": "2026-12-21T11:59:00+08:00",
-          "featured": [
-            "穗穗"
-          ]
-        },
-        {
-          "name": "「雪色所映千般未来」",
-          "type": "character",
-          "start": "2026-12-03T10:00:00+08:00",
-          "end": "2026-12-21T11:59:00+08:00",
-          "featured": [
+            "秧秧·玄翎",
+            "穗穗",
             "绯雪"
           ]
         }
       ],
-      "source": "https://mc.kurogames.com/main/news/detail/5779",
+      "source": "https://bannerhistory.app/zh/wuwa-pickup-history",
       "sourceAlt": "https://mc.kurogames.com/main/news/detail/5748",
-      "confidence": "official",
-      "note": "官方长图只给到日期，卡池时刻按版本维护结束 11:00 与下半开启 10:00 推定",
-      "updatedAt": "2026-11-20"
+      "confidence": "auto",
+      "note": "版本与卡池由 tools/fetch_bannerhistory.py 从 BannerHistory 自动同步（第三方汇总）",
+      "updatedAt": "2026-12-17"
     },
     {
       "id": "arknights",
@@ -277,42 +234,66 @@
       "id": "nikki",
       "name": "无限暖暖",
       "version": {
-        "name": "2.11「时光缝合的扉页」",
-        "start": "2026-10-30T11:00:00+08:00",
+        "name": "3.0「昨日之城，明日之声」",
+        "start": "2026-11-27T11:00:00+08:00",
         "end": null,
-        "endNote": "3.0 版本「昨日之城，明日之声」日期未公布"
+        "endNote": "下一版本更新时间待公布"
       },
       "pools": [
         {
-          "name": "「何人消隐于祷声」限定共鸣（复刻）",
+          "name": "「谁将群星归还尘世」限定共鸣",
           "type": "character",
-          "start": "2026-11-13T11:00:00+08:00",
-          "end": "2026-11-27T01:29:00+08:00",
+          "start": "2026-11-27T11:00:00+08:00",
+          "end": "2027-01-06T03:49:00+08:00",
           "featured": [
-            "隐于祷音",
-            "无声颂歌"
+            "自深寂中",
+            "于此重见繁星"
           ]
         },
         {
-          "name": "「予大地以时光」限定共鸣",
+          "name": "「谁曾叩响她的清晨」限定共鸣",
           "type": "character",
-          "start": "2026-11-13T11:00:00+08:00",
-          "end": null,
-          "featured": []
+          "start": "2026-11-27T11:00:00+08:00",
+          "end": "2027-01-06T03:49:00+08:00",
+          "featured": [
+            "向不朽者献弈",
+            "若见沐光之窗"
+          ]
         },
         {
-          "name": "「献给初雪的祈愿」限定共鸣",
+          "name": "「梦尽于无终幕处」限定共鸣（复刻）",
           "type": "character",
-          "start": "2026-11-13T11:00:00+08:00",
-          "end": null,
-          "featured": []
+          "start": "2026-12-16T11:00:00+08:00",
+          "end": "2027-01-06T03:49:00+08:00",
+          "featured": [
+            "咏叙的旧梦",
+            "流金的根芽"
+          ]
+        },
+        {
+          "name": "「藏于匣中的夜」限定共鸣",
+          "type": "character",
+          "start": "2026-12-16T11:00:00+08:00",
+          "end": "2027-01-06T03:49:00+08:00",
+          "featured": [
+            "人偶师遗秘"
+          ]
+        },
+        {
+          "name": "「起于心野的风」限定共鸣",
+          "type": "character",
+          "start": "2026-12-16T11:00:00+08:00",
+          "end": "2027-01-06T03:49:00+08:00",
+          "featured": [
+            "风能抵达之处"
+          ]
         }
       ],
-      "source": "https://infinitynikki.nuanpaper.com/news/1092",
+      "source": "https://infinitynikki.nuanpaper.com/news/1183",
       "sourceAlt": "https://infinitynikki.nuanpaper.com/news/1102",
-      "confidence": "official",
-      "note": "官网只确认随 11-13 版本更新开启，未发布含起止时刻的共鸣公告",
-      "updatedAt": "2026-11-20"
+      "confidence": "auto",
+      "note": "版本由官网版本更新预告自动同步；卡池由官网共鸣公告自动同步（tools/fetch_nikki.py）",
+      "updatedAt": "2026-12-17"
     }
   ]
 }
