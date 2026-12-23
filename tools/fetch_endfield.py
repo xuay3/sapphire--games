@@ -15,6 +15,7 @@ import re
 import ssl
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -24,6 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "datasource" / "games.json"
 NEWS_LIST = "https://endfield.hypergryph.com/news"
 NEWS_DETAIL = "https://endfield.hypergryph.com/news/{cid}"
+WIKI_API = "https://endfield.wiki.gg/api.php"
+WIKI_VERSION_PAGE = "https://endfield.wiki.gg/wiki/Version"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
 
@@ -154,6 +157,36 @@ def banner_names(title):
     return out
 
 
+def wiki_version_end(version_start):
+    """官方没写下一版本日期时，从 Endfield Talos Wiki 的 Versions 表取结束时间。"""
+    params = {
+        "action": "cargoquery",
+        "tables": "Versions",
+        "fields": "Version,StartTime,EndTime",
+        "where": "StartTime IS NOT NULL",
+        "order_by": "StartTime DESC",
+        "limit": "10",
+        "format": "json",
+    }
+    url = WIKI_API + "?" + urllib.parse.urlencode(params)
+    data = json.loads(fetch_text(url))
+    for row in data.get("cargoquery") or []:
+        t = row.get("title") or {}
+        s, e = t.get("StartTime"), t.get("EndTime")
+        if not s or not e:
+            continue
+        try:
+            sd = datetime.strptime(s, "%Y-%m-%d %H:%M:%S").replace(
+                tzinfo=timezone.utc).astimezone(BJ)
+            ed = datetime.strptime(e, "%Y-%m-%d %H:%M:%S").replace(
+                tzinfo=timezone.utc).astimezone(BJ)
+        except ValueError:
+            continue
+        if abs((sd - version_start).total_seconds()) <= 6 * 3600:
+            return ed
+    return None
+
+
 def parse_banner(item, details, version_start, version_end, now):
     text = details.text(item["cid"])
     names = banner_names(item["title"])
@@ -211,6 +244,17 @@ def main():
         current = max(started, key=lambda v: v["start"])
         later = [v["start"] for v in versions if v["start"] > current["start"]]
         next_start = min(later) if later else None
+        version_end = next_start
+        end_source = "official" if next_start else ""
+        if version_end is None:
+            try:
+                wiki_end = wiki_version_end(current["start"])
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::终末地社区版本表读取失败：{e}")
+                wiki_end = None
+            if wiki_end:
+                version_end = wiki_end
+                end_source = "wiki"
 
         pools = []
         since = current["start"] - timedelta(days=14)
@@ -222,7 +266,7 @@ def main():
                 continue
             if epoch_to_bj(it.get("displayTime", 0)) < since:
                 continue
-            pools.extend(parse_banner(it, details, current["start"], next_start, now))
+            pools.extend(parse_banner(it, details, current["start"], version_end, now))
         # 同名卡池去重，按开始时间排序
         uniq = {}
         for p in pools:
@@ -234,7 +278,7 @@ def main():
         return 0
 
     print(f"当前版本：{current['name']}  开始 {current['start'].isoformat()}  "
-          f"结束 {next_start.isoformat() if next_start else '待公布'}")
+          f"结束 {version_end.isoformat() if version_end else '待公布'}")
     for p in pools:
         print(f"  - {p['name']}  {p['start'][:16]} → "
               f"{p['end'][:16] if p['end'] else '版本更新维护前'}  {'、'.join(p['featured'])}")
@@ -254,8 +298,9 @@ def main():
     new_version = {
         "name": current["name"],
         "start": current["start"].isoformat(timespec="seconds"),
-        "end": next_start.isoformat(timespec="seconds") if next_start else None,
-        "endNote": ("下一版本更新（官方版本更新说明）" if next_start
+        "end": version_end.isoformat(timespec="seconds") if version_end else None,
+        "endNote": ("下一版本更新（官方版本更新说明）" if end_source == "official"
+                    else "社区版本表（Endfield Talos Wiki）自动同步" if end_source == "wiki"
                     else "官方尚未公布下一版本时间"),
     }
     new_fields = {
@@ -263,8 +308,11 @@ def main():
         "pools": pools,
         "source": NEWS_DETAIL.format(cid=current["cid"]),
         "sourceAlt": banner_source,
-        "confidence": "auto",
-        "note": "版本与寻访由 tools/fetch_endfield.py 从官网公告自动同步",
+        "confidence": "mixed" if end_source == "wiki" else "auto",
+        "note": ("版本名/开始时间/寻访取官网公告；版本结束时间取 Endfield Talos Wiki 版本表"
+                 if end_source == "wiki"
+                 else "版本与寻访由 tools/fetch_endfield.py 从官网公告自动同步"),
+        "updateRef": WIKI_VERSION_PAGE,
     }
     changed = any(game.get(k) != v for k, v in new_fields.items())
     if changed:

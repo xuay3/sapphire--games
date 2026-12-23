@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T19:29:57+08:00",
+  "updatedAt": "2026-12-23T19:44:56+08:00",
   "provenance": "官方公告原文 + 公开公告汇总；每条附来源链接，未核实的字段为 null",
   "note": "时间为 null 的字段表示官方尚未公布，组件里显示「待公布」；明日方舟的寻访时间来自 PRTS（第三方），待官方核实",
   "games": [
@@ -182,8 +182,8 @@
       "version": {
         "name": "「穿越甚大蘑境与你相逢」",
         "start": "2026-11-25T12:00:00+08:00",
-        "end": null,
-        "endNote": "官方尚未公布下一版本时间"
+        "end": "2027-01-07T06:00:00+08:00",
+        "endNote": "社区版本表（Endfield Talos Wiki）自动同步"
       },
       "pools": [
         {
@@ -208,7 +208,7 @@
           "name": "「绯红瑰宝」重构寻访1",
           "type": "character",
           "start": "2026-12-16T12:00:00+08:00",
-          "end": null,
+          "end": "2027-01-07T06:00:00+08:00",
           "featured": [
             "洛茜"
           ]
@@ -216,9 +216,9 @@
       ],
       "source": "https://endfield.hypergryph.com/news/5979",
       "sourceAlt": "https://endfield.hypergryph.com/news/7200",
-      "updateRef": "B站 UP 罗德岛蜜饼工坊 / 逻辑元（版本排期参考）",
-      "confidence": "auto",
-      "note": "版本与寻访由 tools/fetch_endfield.py 从官网公告自动同步",
+      "updateRef": "https://endfield.wiki.gg/wiki/Version",
+      "confidence": "mixed",
+      "note": "版本名/开始时间/寻访取官网公告；版本结束时间取 Endfield Talos Wiki 版本表",
       "updatedAt": "2026-12-23"
     },
     {
