@@ -78,7 +78,7 @@ https://<你的用户名>.github.io/sapphire-games/games.json
 | 原神 / 星穹铁道 / 绝区零 / 鸣潮 | `tools/fetch_bannerhistory.py` | [BannerHistory](https://bannerhistory.app/zh) 的公开公告汇总 |
 | 无限暖暖 | `tools/fetch_nikki.py` | 官网新闻列表 + 版本更新预告 / 共鸣公告 |
 | 明日方舟 | `tools/fetch_arknights.py` | PRTS（活动语义查询 + 限时寻访） |
-| 明日方舟：终末地 | `tools/fetch_endfield.py` | 森空岛 WIKI（无头浏览器渲染） |
+| 明日方舟：终末地 | `tools/fetch_endfield.py` | 官网公告（版本更新说明 + 寻访公告） |
 
 工作流在每次抓取后运行 `tools/validate.py`，并只在 `games.json` 有变化时提交。也可以在 Actions 页面手动点 **Run workflow**（`workflow_dispatch`）立即跑一次。
 
