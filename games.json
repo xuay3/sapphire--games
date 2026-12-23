@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-23T06:50:51+08:00",
+  "updatedAt": "2026-12-23T19:29:21+08:00",
   "provenance": "官方公告原文 + 公开公告汇总；每条附来源链接，未核实的字段为 null",
   "note": "时间为 null 的字段表示官方尚未公布，组件里显示「待公布」；明日方舟的寻访时间来自 PRTS（第三方），待官方核实",
   "games": [
@@ -45,47 +45,34 @@
       "id": "hsr",
       "name": "崩坏：星穹铁道",
       "version": {
-        "name": "4.7",
-        "start": "2026-11-11T11:00:00+08:00",
-        "end": "2026-12-22T15:00:00+08:00",
+        "name": "4.8",
+        "start": "2026-12-23T11:00:00+08:00",
+        "end": "2027-02-03T03:59:00+08:00",
         "endNote": "版本末批卡池结束（BannerHistory 自动同步）"
       },
       "pools": [
         {
-          "name": "主要跃迁「阿哈」",
-          "type": "character",
-          "start": "2026-11-11T11:00:00+08:00",
-          "end": "2026-12-22T15:00:00+08:00",
-          "featured": [
-            "阿哈"
-          ]
-        },
-        {
           "name": "角色活动跃迁 · 上半",
           "type": "character",
-          "start": "2026-11-11T11:00:00+08:00",
-          "end": "2026-12-02T11:59:00+08:00",
+          "start": "2026-12-23T11:00:00+08:00",
+          "end": "2027-01-13T11:59:00+08:00",
           "featured": [
-            "银狼LV.999",
-            "火花",
-            "爻光"
+            "知更鸟•晴歌"
           ]
         },
         {
           "name": "角色活动跃迁 · 下半",
           "type": "character",
-          "start": "2026-12-02T12:00:00+08:00",
-          "end": "2026-12-22T15:00:00+08:00",
+          "start": "2027-01-13T12:00:00+08:00",
+          "end": "2027-02-03T03:59:00+08:00",
           "featured": [
-            "黄泉",
-            "丹恒•饮月",
-            "景元"
+            "砂金•戏浪"
           ]
         }
       ],
       "source": "https://bannerhistory.app/zh/hsr-pickup-history",
       "confidence": "auto",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-23",
       "note": "版本与卡池由 tools/fetch_bannerhistory.py 从 BannerHistory 自动同步（第三方汇总）"
     },
     {
@@ -160,7 +147,7 @@
       "sourceAlt": "https://mc.kurogames.com/main/news/detail/5748",
       "confidence": "auto",
       "note": "版本与卡池由 tools/fetch_bannerhistory.py 从 BannerHistory 自动同步（第三方汇总）",
-      "updatedAt": "2026-12-22"
+      "updatedAt": "2026-12-23"
     },
     {
       "id": "arknights",
@@ -193,41 +180,45 @@
       "id": "endfield",
       "name": "明日方舟：终末地",
       "version": {
-        "name": "「丹青渡」",
-        "start": "2026-10-15T12:00:00+08:00",
-        "end": "2026-12-23T11:00:00+08:00",
-        "endNote": "森空岛 WIKI 倒计时换算（当前版本活动结束）"
+        "name": "「穿越甚大蘑境与你相逢」",
+        "start": "2026-11-25T12:00:00+08:00",
+        "end": null,
+        "endNote": "官方尚未公布下一版本时间"
       },
       "pools": [
         {
-          "name": "锻砧、行囊与蜜糖",
+          "name": "「致每一个飘游之愿」重构寻访1",
           "type": "character",
-          "start": "",
-          "end": "2026-12-23T11:00:00+08:00",
-          "featured": []
+          "start": "2026-11-25T12:00:00+08:00",
+          "end": "2026-12-16T11:59:00+08:00",
+          "featured": [
+            "洁尔佩塔"
+          ]
         },
         {
-          "name": "烟火邀星河",
+          "name": "「锻砧、行囊与蜜糖」特许寻访",
           "type": "character",
-          "start": "",
-          "end": "2026-11-25T05:00:00+08:00",
-          "featured": []
+          "start": "2026-11-25T12:00:00+08:00",
+          "end": "2026-12-23T11:59:00+08:00",
+          "featured": [
+            "小刻"
+          ]
         },
         {
-          "name": "「烟火邀星河」特许寻访",
+          "name": "「绯红瑰宝」重构寻访1",
           "type": "character",
-          "start": "2026-11-05T12:00:00+08:00",
+          "start": "2026-12-16T12:00:00+08:00",
           "end": null,
           "featured": [
-            "明河"
+            "洛茜"
           ]
         }
       ],
-      "source": "https://wiki.skland.com/endfield",
-      "sourceAlt": "https://endfield.hypergryph.com/news/6094",
+      "source": "https://endfield.hypergryph.com/news/5979",
+      "sourceAlt": "https://endfield.hypergryph.com/news/7200",
       "updateRef": "B站 UP 罗德岛蜜饼工坊 / 逻辑元（版本排期参考）",
       "confidence": "auto",
-      "note": "寻访与剩余时间由 tools/fetch_endfield.py 从森空岛 WIKI 自动同步",
+      "note": "版本与寻访由 tools/fetch_endfield.py 从官网公告自动同步",
       "updatedAt": "2026-12-23"
     },
     {
