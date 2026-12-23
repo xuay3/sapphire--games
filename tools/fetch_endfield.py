@@ -2,8 +2,8 @@
 
 官网公告列表是 Next.js 页面，公告数据在 RSC 载荷里；详情页是普通 HTML。
 版本名/版本开始时间取「...版本更新说明」，卡池取标题含「寻访」的公告。
-官网没写下一版本日期时，version.end 写 null（组件显示「待公布」），
-不再拿当前寻访的结束时间冒充版本结束。
+官网没写下一版本日期时，从 Endfield Talos Wiki 的 Versions 表取结束时间；
+两边都取不到才写 null（组件显示「待公布」），不再拿当前寻访的结束时间冒充版本结束。
 
 用法：
     python tools/fetch_endfield.py [games.json] [--dry-run]
