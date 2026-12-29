@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-29T09:35:36+08:00",
+  "updatedAt": "2026-12-29T22:43:28+08:00",
   "provenance": "官方公告原文 + 公开公告汇总；每条附来源链接，未核实的字段为 null",
   "note": "时间为 null 的字段表示官方尚未公布，组件里显示「待公布」；明日方舟的寻访时间来自 PRTS（第三方），待官方核实",
   "games": [
@@ -196,15 +196,6 @@
           ]
         },
         {
-          "name": "「锻砧、行囊与蜜糖」特许寻访",
-          "type": "character",
-          "start": "2026-11-25T12:00:00+08:00",
-          "end": "2026-12-23T11:59:00+08:00",
-          "featured": [
-            "小刻"
-          ]
-        },
-        {
           "name": "「绯红瑰宝」重构寻访1",
           "type": "character",
           "start": "2026-12-16T12:00:00+08:00",
@@ -219,7 +210,7 @@
       "updateRef": "https://endfield.wiki.gg/wiki/Version",
       "confidence": "mixed",
       "note": "版本名/开始时间/寻访取官网公告；版本结束时间取 Endfield Talos Wiki 版本表",
-      "updatedAt": "2026-12-23"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "nikki",
